@@ -1,24 +1,36 @@
+from collections import deque
 class Solution:
-    def dfs(self,current,stack,visited,adj):
-        visited[current] = 1
-        for adjnode in adj[current]:
-            if visited[adjnode]==0:
-                self.dfs(adjnode,stack,visited,adj)
-        stack.append(current)
-        
     def topoSort(self, adj: list[list[int]]) -> list[int]:
         # code here
+        indegree = [0]*len(adj)
         
-        visited = [0] * len(adj)
-        stack = []
-        for i in range(0,len(adj)):
-            if visited[i] == 0:
-                self.dfs(i,stack,visited,adj)
+        for i in range(len(adj)):
+            for node in adj[i]:
+                indegree[node] += 1
+            
+        que = deque()
+        result = []
+        
+        for i in range(len(indegree)):
+            if indegree[i] == 0:
+                que.append(i)
+        
+        while len(que)!=0:
+            e = que.popleft()
+            result.append(e)
+            for adjnode in adj[e]:
+                indegree[adjnode]-=1
+                if indegree[adjnode]==0:
+                    que.append(adjnode)
+                    
+        return result
                 
-        return stack[::-1]
+            
+                
                 
         
         
+
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
