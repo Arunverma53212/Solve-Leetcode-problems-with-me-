@@ -24,12 +24,6 @@ class Solution:
                     que.append(adjnode)
                     
         return result
-                
-            
-                
-                
-        
-        
 
 
 # Synced seamlessly with LeetHub Pro
