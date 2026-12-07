@@ -1,0 +1,26 @@
+class Solution:
+    def insertIntoBST(self, root: TreeNode | None, val: int) -> TreeNode | None:
+
+        if root is None:
+            return TreeNode(val)
+
+        temp = root
+
+        while True:
+            if val < temp.val:
+                if temp.left is None:
+                    temp.left = TreeNode(val)
+                    break
+                temp = temp.left
+
+            else:
+                if temp.right is None:
+                    temp.right = TreeNode(val)
+                    break
+                temp = temp.right
+
+        return root
+
+# Synced seamlessly with LeetHub Pro
+# Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+# Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
