@@ -9,22 +9,20 @@ class Solution:
 
             for i in range(index, len(nums)):
 
-                # Skip duplicate elements at the same level
                 if i > index and nums[i] == nums[i - 1]:
                     continue
 
-                # Choose the current element
+              
                 subset.append(nums[i])
 
-                # Explore further
+               
                 solve(i + 1, subset)
 
-                # Backtrack
+      
                 subset.pop()
 
         solve(0, [])
         return result
-
 
 
 # Synced seamlessly with LeetHub Pro
